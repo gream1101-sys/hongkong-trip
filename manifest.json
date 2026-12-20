@@ -8,5 +8,5 @@
   "theme_color": "#f3e8d8",
   "lang": "zh-Hant",
   "description": "2027年1月1日至1月3日香港三天兩夜行程",
-  "icons": [{"src":"./apple-touch-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "icons": [{"src":"./apple-touch-icon.png","sizes":"any","type":"image/png","purpose":"any maskable"}]
 }
