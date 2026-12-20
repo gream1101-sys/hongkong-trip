@@ -1,0 +1,11 @@
+{
+  "name": "香港三天兩夜行程導航",
+  "short_name": "香港行程",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff4f7",
+  "theme_color": "#fff4f7",
+  "lang": "zh-Hant",
+  "description": "2027年1月1日至1月3日香港三天兩夜行程"
+}
