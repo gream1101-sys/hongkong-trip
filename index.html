@@ -14,7 +14,7 @@
 *{box-sizing:border-box}
 body{margin:0;padding:12px 12px 36px;background-color:var(--bg);background-image:radial-gradient(circle at 12px 12px,rgba(160,118,82,.12) 2px,transparent 2.5px),linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,241,246,.8));background-size:28px 28px,auto;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
 header{text-align:center;position:relative;padding:18px 12px 16px;margin:0 0 16px;border:1px solid #dfc5a8;border-radius:24px;background:linear-gradient(145deg,#fff 0%,#f3e4d2 100%);box-shadow:0 7px 20px rgba(104,72,48,.12)}
-header:before{content:"☕ 🐱 🏰";display:block;font-size:28px;margin-bottom:6px}
+.brand-icon{width:52px;height:52px;display:block;margin:0 auto 6px;object-fit:contain}
 h1{font-size:22px;color:#80583f;margin:0 0 5px}
 .subtitle{font-size:12px;color:var(--sub);line-height:1.6}
 .date-label{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:20px;background:#e9d6bd;color:#80583f;border:1px solid #d7b999;font-size:11px;font-weight:700}
@@ -42,6 +42,7 @@ h1{font-size:22px;color:#80583f;margin:0 0 5px}
 </head>
 <body>
 <header>
+<img class="brand-icon" src="./apple-touch-icon.svg" alt="凱蒂貓蝴蝶結與城堡圖標">
 <h1>香港三天兩夜・行程導航</h1>
 <p class="subtitle">中環迷你酒店 Mini Hotel Central｜港島・九龍・迪士尼</p>
 <div class="date-label">2027/01/01（五）— 2027/01/03（日）</div>
@@ -49,7 +50,7 @@ h1{font-size:22px;color:#80583f;margin:0 0 5px}
 <nav class="tab-container" aria-label="行程日期">
 <button class="tab-btn active" onclick="switchDay(1)">DAY 1｜中環</button>
 <button class="tab-btn" onclick="switchDay(2)">DAY 2｜迪士尼</button>
-<button class="tab-btn" onclick="switchDay(3)">DAY 3｜堅尼地城</button>
+<button class="tab-btn" onclick="switchDay(3)">DAY 3｜前往機場</button>
 </nav>
 <main id="days"></main>
 <div class="footer">交通票價為成人八達通／公開資料初估，2027 年實際票價、班次、營業時間及假期安排請出發前再次確認。<br>長按 iPhone Safari 分享按鈕，可選「加入主畫面」。</div>
@@ -81,7 +82,6 @@ const days=[
 {time:"08:00–08:30",name:"中環迷你酒店退房／整理行李",meta:"住宿｜退房時間通常 11:00 前；建議提早退房",detail:"先確認帳單、整理行李並辦理退房。由於 12:45 航班，建議不要再安排跨區景點；早餐可在酒店附近簡單解決。",extra:"回程航班：香港 12:45 → 高雄 14:10。建議至少提前 3 小時抵達機場。",from:hotel,to:"Hong Kong Station"},
 {time:"08:30–09:00",name:"中環迷你酒店 → 香港站",meta:"步行約 10–15 分鐘；帶大行李可搭的士",detail:"推薦步行至香港站，沿 Airport Express／機場快線指示進站。酒店位於中環站 D1 出口附近；若行李較多或天雨，直接搭的士至香港站落客區較省力。",extra:"請預先確認機場快線車票／八達通餘額，並預留站內步行及候車時間。",from:hotel,to:"Hong Kong MTR Station"},
 {time:"約 09:00–09:30",name:"香港站 → 香港國際機場",meta:"機場快線｜車程約 24 分鐘｜成人八達通約 HK$120",detail:"在香港站搭機場快線（Airport Express），乘車至機場站下車。預計約 09:30 前後抵達機場，距離 12:45 起飛約 3 小時 15 分鐘。",extra:"抵達後依航空公司櫃檯辦理報到、行李托運及出境；實際報到截止時間以航空公司規定為準。",from:"Hong Kong Station, Hong Kong",to:"Hong Kong International Airport"}
-]}
 ]}
 ];
 const transportNotes = [
