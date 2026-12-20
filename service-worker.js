@@ -1,5 +1,5 @@
 const CACHE_NAME = "hongkong-trip-v2";
-const FILES = ["./", "./index.html", "./manifest.json", "./apple-touch-icon.svg"];
+const FILES = ["./", "./index.html", "./manifest.json", "./apple-touch-icon.svg", "./apple-touch-icon.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES)));
   self.skipWaiting();
