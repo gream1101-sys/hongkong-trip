@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff4f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hong Kong Trip">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="https://animalcafes.com/imgt/1000-hk-nagoya.jpg">
+<title>hongkong - 香港三天兩夜行程導航</title>
+<style>
+:root{--bg:#fff4f7;--card:#fffdfd;--pink:#df527d;--pink2:#ffe3eb;--ink:#50343d;--sub:#9d7481;--red:#c43d5d;--orange:#e99a4a;--green:#43a77a}
+*{box-sizing:border-box}
+body{margin:0;padding:12px 12px 36px;background-color:var(--bg);background-image:radial-gradient(circle at 12px 12px,rgba(255,182,199,.2) 2px,transparent 2.5px),linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,241,246,.8));background-size:28px 28px,auto;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+header{text-align:center;position:relative;padding:18px 12px 16px;margin:0 0 16px;border:1px solid #ffd5e0;border-radius:24px;background:linear-gradient(145deg,#fff 0%,#fff0f5 100%);box-shadow:0 7px 20px rgba(216,104,139,.12)}
+header:before{content:"🎀";display:block;font-size:28px;margin-bottom:6px}
+h1{font-size:22px;color:#d94e79;margin:0 0 5px}
+.subtitle{font-size:12px;color:var(--sub);line-height:1.6}
+.date-label{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:20px;background:#ffe0e9;color:#c83f69;border:1px solid #ffc3d3;font-size:11px;font-weight:700}
+.tab-container{display:flex;gap:3px;background:#ffe3eb;border:1px solid #ffd0dd;border-radius:15px;padding:4px;margin-bottom:15px;position:sticky;top:6px;z-index:10;box-shadow:0 5px 14px rgba(216,104,139,.1);backdrop-filter:blur(12px)}
+.tab-btn{flex:1;border:0;border-radius:11px;background:transparent;color:#a66e7e;min-height:40px;font-size:12px;font-weight:700}
+.tab-btn.active{background:#fff;color:#d94e79;box-shadow:0 2px 7px rgba(199,82,119,.16)}
+.day-content{display:none;flex-direction:column;gap:10px}.day-content.active{display:flex}
+.day-note{padding:13px 14px;border:1px solid #ffe0e8;border-radius:17px;background:linear-gradient(135deg,#fff,#fff7fa);box-shadow:0 4px 14px rgba(191,102,128,.08);font-size:12.5px;line-height:1.75}
+.day-note strong{color:#c94c73}
+.card{background:var(--card);border:1px solid #ffe0e8;border-radius:18px;overflow:hidden;box-shadow:0 5px 15px rgba(191,102,128,.08)}
+.card-header{width:100%;display:flex;align-items:flex-start;gap:8px;padding:14px;border:0;background:linear-gradient(105deg,#fffefe,#fff8fa);text-align:left;color:inherit}
+.time-badge{flex-shrink:0;background:#ffe5ed;color:#cc4c74;font-weight:700;font-size:11px;padding:4px 8px;border-radius:20px}
+.card-head-main{min-width:0;flex:1}.title{font-size:15px;font-weight:700;line-height:1.45}
+.card-meta{font-size:10.5px;color:#9b7180;margin-top:4px;line-height:1.4}
+.chev{color:#d96b8d;font-size:17px;padding:0 2px}
+.card-body{display:none;padding:0 13px 14px;font-size:12.5px;line-height:1.75}.card.open .card-body{display:block}
+.info-row{margin:5px 0}.info-row b{color:#8d586b}
+.transport-box,.transfer-box,.last-train,.good-box{padding:10px 11px;border-radius:10px;margin:9px 0;line-height:1.7}
+.transport-box{background:#fff1f5;border-left:4px solid #ed7b9d}.transfer-box{background:#fff7f9}.last-train{background:#fff0f2;border-left:4px solid #e84d72;color:#a72e50}.good-box{background:#effaf3;border-left:4px solid #59b68b}
+.btn-row{display:flex;gap:8px;margin-top:10px}.btn-nav{flex:1;display:block;text-align:center;padding:11px 8px;border-radius:11px;background:linear-gradient(135deg,#f17fa1,#df527d);color:white;text-decoration:none;font-size:13px;font-weight:700;box-shadow:0 4px 9px rgba(219,82,124,.17)}
+.btn-secondary{background:#fff0f4;color:#c94c73;border:1px solid #ffd0dd;box-shadow:none}
+.footer{text-align:center;color:#a17b87;font-size:10px;padding:20px 6px 5px;line-height:1.6}
+@media(min-width:700px){body{max-width:720px;margin:auto;padding:22px 18px 50px}.title{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+<h1>香港三天兩夜・行程導航</h1>
+<p class="subtitle">中環迷你酒店 Mini Hotel Central｜港島・九龍・迪士尼</p>
+<div class="date-label">2027/01/01（五）— 2027/01/03（日）</div>
+</header>
+<nav class="tab-container" aria-label="行程日期">
+<button class="tab-btn active" onclick="switchDay(1)">DAY 1｜中環</button>
+<button class="tab-btn" onclick="switchDay(2)">DAY 2｜迪士尼</button>
+<button class="tab-btn" onclick="switchDay(3)">DAY 3｜堅尼地城</button>
+</nav>
+<main id="days"></main>
+<div class="footer">交通票價為成人八達通／公開資料初估，2027 年實際票價、班次、營業時間及假期安排請出發前再次確認。<br>長按 iPhone Safari 分享按鈕，可選「加入主畫面」。</div>
+<script>
+const hotel="Mini Hotel Central, 38 Ice House Street, Central, Hong Kong";
+const days=[
+{day:1,date:"2027/01/01（五）",title:"抵達香港・中環漫遊・維港夜景",fare:"約 HK$130–145／人（機場快線單程＋市區交通初估）",note:"元旦公眾假期，餐廳與藝文場地可能採特別安排，出發前務必確認。飯店一般 14:00 入住、11:00 退房；可先寄放行李。蘭芳園一般營業至 18:00，務必排在白天，不能留到蘭桂坊夜遊後。港灣小館目前尚未確認是哪一家店，先保留待確認。",items:[
+{time:"依航班",name:"香港國際機場 → 中環迷你酒店",meta:"機場交通｜約 35–50 分鐘（含步行）",detail:"推薦：機場快線至香港站，成人八達通約 HK$120、車程約 24 分鐘；香港站出站後步行至酒店約 10–15 分鐘，最後一段有斜路，帶大行李可考慮的士。",extra:"機場快線概覽營運時間約 05:50–01:15；香港站往機場末班約 00:48，實際以港鐵公告為準。",from:"Hong Kong International Airport",to:hotel},
+{time:"抵達後／白天",name:"蘭芳園中環總店（建議提前吃）",meta:"餐飲｜一般週一至週六 08:30–18:00；假期需確認",detail:"地址：中環結志街一帶。因一般營業時間到 18:00，建議放在白天；若抵達時間太晚，請直接略過，不要排到深夜。",extra:"元旦特別營業時間尚未確認。",from:hotel,to:"Lan Fong Yuen, Gage Street, Central, Hong Kong"},
+{time:"午餐",name:"一樂燒鵝 或 華樂冰室（二選一）",meta:"餐飲｜一樂一般 10:00–20:30；華樂一般 07:00–16:00（假期待確認）",detail:"一樂燒鵝：中環士丹利街 34–38 號。華樂冰室：中環東街 16 號。兩家都是中環區，依排隊狀況與元旦營業公告擇一即可。",extra:"華樂一般週一至週六 07:00–16:00、週日約至 17:00；假期可能不同。",from:hotel,to:"Yat Lok Restaurant, 34-38 Stanley Street, Central, Hong Kong"},
+{time:"下午",name:"大館 Tai Kwun",meta:"景點｜園區每日 08:00–23:00；展覽空間時段不同",detail:"地址：10 Hollywood Road, Central。建議預留 1.5–2 小時；展覽館、商店與餐飲各有不同開放時間。",extra:"園區開放不代表所有展覽空間都開放；JC Contemporary 通常週二至週日 11:00–19:00。",from:hotel,to:"Tai Kwun, 10 Hollywood Road, Central, Hong Kong"},
+{time:"接續",name:"藝穗會 Fringe Club",meta:"藝文場地｜畫廊一般週一至週六 10:30–18:00",detail:"地址：2 Lower Albert Road, Central。由大館步行可達。酒吧、展演空間可能依活動開放，元旦是否開放需查官方公告。",extra:"最近港鐵中環站 D 出口；不要把畫廊開放時間視為所有場地的營業時間。",from:"Tai Kwun, 10 Hollywood Road, Central, Hong Kong",to:"Fringe Club, 2 Lower Albert Road, Central, Hong Kong"},
+{time:"傍晚",name:"回中環迷你酒店休息／整理",meta:"住宿｜入住通常 14:00 起",detail:"飯店地址：38 Ice House Street, Central。",extra:"飯店官方資料：入住 14:00、退房 11:00。",from:"Fringe Club, 2 Lower Albert Road, Central, Hong Kong",to:hotel},
+{time:"傍晚",name:"Potato Corner｜中環街市",meta:"小吃｜中環街市一般週一至週五 10:00–21:00、週末 12:00–21:00",detail:"搜尋到的 Potato Corner 分店位於中環街市 2 樓 246D 舖，並非尖沙咀 K11。建議在搭船前先買。",extra:"元旦假期營業時間需再確認。",from:hotel,to:"Potato Corner, Central Market, 93 Queen's Road Central, Hong Kong"},
+{time:"傍晚／夜間",name:"天星小輪 → 尖沙咀 K11 Art Mall／喜茶",meta:"渡輪＋商場｜渡輪班次依日間／夜間時段調整；K11 Art Mall 約 10:00–22:00",detail:"由中環碼頭搭天星小輪至尖沙咀，成人普通位票價依平日／週末及上下層不同，先以現場售票牌為準。抵達後步行前往 K11 Art Mall，喜茶店位於 G/F G32–G33。",extra:"回程可由尖沙咀碼頭搭天星小輪回中環；留意末班船，若錯過可改搭港鐵。",from:"Central Ferry Pier 7, Hong Kong",to:"HEYTEA, K11 Art Mall, 18 Hanoi Road, Tsim Sha Tsui, Hong Kong"},
+{time:"夜間",name:"維多利亞港夜景",meta:"景點｜海濱公共區域全天可到訪",detail:"可在尖沙咀海濱長廊欣賞港島夜景；若想看幻彩詠香江，當晚表演安排請以官方公告為準。",extra:"建議先確認回中環的天星小輪末班時間，避免只顧拍照錯過船班。",from:"K11 Art Mall, 18 Hanoi Road, Tsim Sha Tsui, Hong Kong",to:"Tsim Sha Tsui Promenade, Hong Kong"},
+{time:"晚餐／待確認",name:"港灣小館（店名與地址待確認）",meta:"餐飲｜尚未核實",detail:"目前未能可靠確認你說的「港灣小館」是哪一間店，因此先保留行程位置，不先填入錯誤地址、營業時間或導航。",extra:"請確認店家完整名稱或傳一張 Google Maps 截圖，才能補上正確交通。",from:"Central Ferry Pier 7, Hong Kong",to:"港灣小館 香港"},
+{time:"夜間",name:"蘭桂坊",meta:"街區｜公共街道可通行；店家各自營業",detail:"由中環碼頭／酒店一帶步行或搭的士前往。酒吧營業時間各異，元旦夜可能人潮較多。",extra:"港鐵港島線中環站往堅尼地城方向末班約 01:04（時刻可能調整）；深夜請預留回酒店步行或的士時間。",from:"Lan Kwai Fong, Central, Hong Kong",to:"Lan Kwai Fong, Central, Hong Kong"},
+{time:"回酒店前／若仍營業",name:"LINLEE 林里手打檸檬茶｜擺花街店",meta:"飲品｜一般週一至四 11:00–21:30、週五六至 23:00、週日 11:00–22:00",detail:"地址：中環擺花街 23 號地舖。蘭桂坊附近可步行前往，但若當天已超過營業時間就略過。",extra:"營業時間來自店家資料平台，元旦特別安排需確認。",from:"Lan Kwai Fong, Central, Hong Kong",to:"LINLEE, G/F, 23 Lyndhurst Terrace, Central, Hong Kong"},
+{time:"返回",name:"LINLEE／中環 → 中環迷你酒店",meta:"步行約 5–10 分鐘（依實際位置）",detail:"夜間返回酒店，留意斜路與行人路段。",extra:"",from:"LINLEE, G/F, 23 Lyndhurst Terrace, Central, Hong Kong",to:hotel}
+]},
+{day:2,date:"2027/01/02（六）",title:"香港迪士尼樂園一整天",fare:"約 HK$55.80／人來回（成人八達通估算）",note:"建議提早出門。路線：中環步行至香港站 → 東涌線往東涌方向 → 欣澳轉迪士尼線。香港站至迪士尼約 31 分鐘車程，另加中環站區地下步行約 10 分鐘。1/2 非官方行事曆資料顯示約 10:00–21:00，仍以迪士尼官方當日公告／App 為準。",items:[
+{time:"建議 08:30–09:00",name:"中環迷你酒店 → 香港站",meta:"步行約 10–15 分鐘",detail:"從酒店步行前往香港站，沿站內指示前往東涌線（Tung Chung Line）。香港站與中環站相連，但地下通道較長，請預留時間。",extra:"",from:hotel,to:"Hong Kong MTR Station"},
+{time:"約 09:00",name:"香港站 → 欣澳 → 迪士尼站",meta:"港鐵｜約 31 分鐘車程；成人八達通單程約 HK$27.90",detail:"香港站搭東涌線（橙色）往東涌方向，在欣澳站（Sunny Bay）下車；依指示轉乘迪士尼線（粉紅色）至迪士尼站。",extra:"迪士尼線班次通常約數分鐘至十多分鐘一班，實際依現場電子牌；勿在青衣下車。",from:"Hong Kong MTR Station",to:"Hong Kong Disneyland Resort"},
+{time:"約 10:00–21:00（暫估）",name:"香港迪士尼樂園",meta:"主題樂園｜1/2 預估 10:00–21:00，請以官方日曆為準",detail:"建議入園前先在官方 App 確認遊樂設施等候時間、巡遊、城堡演出與夜間表演。1/2 仍在官方公布的 A Disney Christmas 活動期內（至 1/3），實際節目以當日公告為準。",extra:"園內表演時間每天可能變動；門票、預約與入園規定請以官方網站為準。",from:"Disneyland Resort MTR Station",to:"Hong Kong Disneyland"},
+{time:"閉園後",name:"迪士尼站 → 欣澳 → 香港站 → 酒店",meta:"港鐵｜成人八達通單程約 HK$27.90；約 31–40 分鐘＋步行",detail:"搭迪士尼線回欣澳，轉東涌線往香港方向，香港站下車後沿地下通道步行回中環，再步行至酒店。",extra:"不要壓線搭末班車；迪士尼線與東涌線末班時間請以當日港鐵公告為準，若看完夜間表演建議立即往車站移動。",from:"Hong Kong Disneyland",to:hotel}
+]},
+{day:3,date:"2027/01/03（日）",title:"堅尼地城散步・前往機場",fare:"約 HK$125–130／人（港島線來回＋機場快線單程估算）",note:"退房時間通常為 11:00。若航班較早，請縮短堅尼地城停留或直接前往機場。行李可先詢問酒店寄存；回機場建議由香港站搭機場快線，約 24 分鐘、成人八達通約 HK$120。",items:[
+{time:"早上",name:"中環迷你酒店退房 → 堅尼地城",meta:"港鐵港島線｜約 6–8 分鐘；成人八達通約 HK$4.90",detail:"由中環站搭港島線（Island Line）往堅尼地城方向，終點站 Kennedy Town 下車。也可視天氣搭電車，但車程較久。",extra:"酒店一般 11:00 退房；請先確認行李寄存安排。",from:hotel,to:"Kennedy Town MTR Station, Hong Kong"},
+{time:"上午",name:"堅尼地城散步／海旁拍照",meta:"街區｜戶外公共空間",detail:"可安排堅尼地城海旁、卑路乍灣海濱休憩區及附近街道散步。實際停留時間依航班起飛時間調整。",extra:"",from:"Kennedy Town MTR Station, Hong Kong",to:"Belcher Bay Promenade, Kennedy Town, Hong Kong"},
+{time:"依航班時間",name:"堅尼地城 → 香港站 → 香港國際機場",meta:"港鐵＋機場快線｜約 35–50 分鐘（未含候車）",detail:"由堅尼地城搭港島線往柴灣方向至中環站，依站內指示步行至香港站，再搭機場快線至機場。機場快線香港站至機場約 24 分鐘，成人八達通約 HK$120。",extra:"香港站往機場末班約 00:48；建議國際線至少提早 2.5–3 小時抵達機場，並依航空公司要求辦理報到。",from:"Kennedy Town MTR Station, Hong Kong",to:"Hong Kong International Airport"}
+]}
+];
+function mapUrl(from,to){return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(from)+"&destination="+encodeURIComponent(to)+"&travelmode=transit"}
+function searchUrl(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
+function card(item,i){return '<article class="card" id="card-'+i+'"><button class="card-header" onclick="toggleCard('+i+')" aria-expanded="false"><span class="time-badge">'+item.time+'</span><span class="card-head-main"><span class="title">'+item.name+'</span><span class="card-meta">'+item.meta+'</span></span><span class="chev">⌄</span></button><div class="card-body"><div class="info-row">'+item.detail+'</div>'+(item.extra?'<div class="transfer-box">'+item.extra+'</div>':'')+'<div class="btn-row"><a class="btn-nav" href="'+mapUrl(item.from,item.to)+'" target="_blank" rel="noopener">🧭 交通路線</a><a class="btn-nav btn-secondary" href="'+searchUrl(item.to)+'" target="_blank" rel="noopener">📍 地點導航</a></div></div></article>'}
+function render(){document.getElementById("days").innerHTML=days.map(d=>'<section class="day-content '+(d.day===1?'active':'')+'" id="day'+d.day+'"><div class="day-note"><strong>📅 '+d.date+'｜'+d.title+'</strong><br><strong>🚇 當日交通費預估：</strong>'+d.fare+'<br><strong>📌 注意事項：</strong>'+d.note+'</div>'+d.items.map((x,i)=>card(x,d.day*100+i)).join("")+'</section>').join("")}
+function switchDay(n){document.querySelectorAll(".day-content").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));document.getElementById("day"+n).classList.add("active");document.querySelectorAll(".tab-btn")[n-1].classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+function toggleCard(i){const el=document.getElementById("card-"+i);const opened=el.classList.toggle("open");el.querySelector(".card-header").setAttribute("aria-expanded",opened?"true":"false")}
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}))}
+</script>
+</body>
+</html>
