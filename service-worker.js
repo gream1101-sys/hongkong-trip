@@ -1,5 +1,5 @@
-const CACHE_NAME = "hongkong-trip-v3";
-const FILES = ["./", "./index.html", "./manifest.json", "./apple-touch-icon.svg", "./apple-touch-icon.png"];
+const CACHE_NAME = "hongkong-trip-v4";
+const FILES = ["./", "./index.html", "./manifest.json", "./apple-touch-icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES)));
   self.skipWaiting();
@@ -10,9 +10,19 @@ self.addEventListener("activate", event => {
 });
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
+  if (event.request.mode === "navigate") {
+    event.respondWith(fetch(event.request).then(response => {
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
+      return response;
+    }).catch(() => caches.match("./index.html")));
+    return;
+  }
   event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
-    const copy = response.clone();
-    caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+    if (response.ok) {
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+    }
     return response;
-  }).catch(() => caches.match("./index.html"))));
+  })));
 });
